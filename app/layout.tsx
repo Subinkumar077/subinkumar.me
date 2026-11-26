@@ -3,12 +3,12 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://subinkumar.me"),
-  title: "Subin Kumar — Full-stack developer",
-  description: "Subin Kumar's personal website, projects, and links.",
+  title: "Subin Kumar — Developer & Builder",
+  description: "Selected software projects, video demos, internships, and hackathon work by Subin Kumar.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Subin Kumar — Full-stack developer",
-    description: "Personal website, projects, and links.",
+    title: "Subin Kumar — Developer & Builder",
+    description: "Selected software projects, video demos, internships, and hackathon work.",
     url: "https://subinkumar.me",
     siteName: "subinkumar.me",
     type: "website",

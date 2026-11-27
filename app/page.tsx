@@ -221,8 +221,8 @@ export default function Home() {
               <span>Internships &amp; Certifications</span>
             </div>
             <div className="hero-stat">
-              <strong>7.90 CGPA</strong>
-              <span>B.Tech CSE · 2027 Batch</span>
+              <strong>2027 Batch</strong>
+              <span>B.Tech CSE · LNCT Bhopal</span>
             </div>
           </div>
         </div>
@@ -342,7 +342,7 @@ export default function Home() {
               <p className="eyebrow">Education</p>
               <h3>Lakshmi Narain College of Technology, Bhopal</h3>
               <p>B.Tech. in Computer Science &amp; Engineering · Oct 2023 – Jul 2027</p>
-              <span className="education-gpa">CGPA · 7.90 / 10</span>
+
             </div>
           </div>
           <div className="about-copy">

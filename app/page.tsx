@@ -1,4 +1,3 @@
-import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import CopyEmailButton from "./components/CopyEmailButton"
@@ -228,25 +227,39 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-card">
-          <div className="hero-card-media">
-            <Image
-              className="portrait"
-              src="/images/image.png"
-              width={480}
-              height={540}
-              alt="Portrait of Subin Kumar"
-              priority
-            />
-          </div>
-          <div className="hero-card-footer">
-            <div>
-              <p className="hero-card-name">Subin Kumar</p>
-              <p className="hero-card-location">Bhopal, India · Open to remote</p>
+        <aside className="hero-spec-card" aria-label="Technical profile summary">
+          <div className="hero-spec-header">
+            <div className="hero-spec-dots" aria-hidden="true">
+              <span />
+              <span />
+              <span />
             </div>
-            <span className="hero-card-badge">Java 21 · Spring</span>
+            <span className="hero-spec-title">subin.profile</span>
+            <span className="hero-spec-badge">Java 21 · Spring</span>
           </div>
-        </div>
+          <div className="hero-spec-body">
+            <div className="hero-spec-row">
+              <span className="hero-spec-key">Core Stack</span>
+              <span className="hero-spec-val">Java 21 · Spring Boot · Spring Cloud</span>
+            </div>
+            <div className="hero-spec-row">
+              <span className="hero-spec-key">Security</span>
+              <span className="hero-spec-val">OAuth 2.0 / OIDC · JWT · Okta · Keycloak</span>
+            </div>
+            <div className="hero-spec-row">
+              <span className="hero-spec-key">Data &amp; Events</span>
+              <span className="hero-spec-val">PostgreSQL · MongoDB · Apache Kafka</span>
+            </div>
+            <div className="hero-spec-row">
+              <span className="hero-spec-key">Infra &amp; Ops</span>
+              <span className="hero-spec-val">Docker · Kubernetes · Prometheus · Grafana</span>
+            </div>
+          </div>
+          <div className="hero-spec-footer">
+            <span className="hero-spec-live" aria-hidden="true" />
+            <span>Bhopal, India · Open to remote &amp; relocation</span>
+          </div>
+        </aside>
       </section>
 
       <section className="work-section section-pad" id="work" aria-labelledby="work-title">

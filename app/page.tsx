@@ -1,11 +1,16 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
+import CopyEmailButton from "./components/CopyEmailButton"
+import JourneySection, { type CredentialItem, type MilestoneItem } from "./components/JourneySection"
+
+const EMAIL = "subinkr07@gmail.com"
 
 const links = {
   github: "https://github.com/Subinkumar077",
   linkedin: "https://www.linkedin.com/in/subinkumar07",
-  email: "mailto:subinkr07@gmail.com",
+  email: `mailto:${EMAIL}`,
+  resume: "https://drive.google.com/file/d/1GrDatZMXJWLxCJHC5riFl4Mp9-W7vAa9/view?usp=sharing",
   sih: "https://lnkd.in/p/gzjfXinF",
   ecoBreathePost: "https://lnkd.in/p/ghGrP3zr",
   serviceNow: "https://lnkd.in/p/g7CZgb9z",
@@ -16,10 +21,11 @@ const links = {
 const projects = [
   {
     number: "01",
-    name: "Spring Cloud Microservices Platform",
+    name: "Spring Boot Microservices Platform",
     category: "Backend · Distributed systems",
     description:
-      "A microservices platform built with Spring Cloud. Explore the source or watch the project walkthrough.",
+      "Architected a 6-component microservices platform (User, Hotel, Rating) with Netflix Eureka, OpenFeign, Spring Cloud Gateway, OAuth 2.0/OIDC (Okta) JWT security, and Resilience4j circuit breakers — targeting 120 ms latency, 150 req/s throughput, and 0.2% error rate.",
+    tags: ["Java 21", "Spring Boot", "Spring Cloud", "OAuth 2.0", "Okta", "PostgreSQL", "MongoDB", "Resilience4j"],
     repository: "https://github.com/Subinkumar077/spring-cloud-microservices-platform",
     video: "ll3YN1xQppg",
     accent: "project-green",
@@ -29,9 +35,11 @@ const projects = [
     name: "EcoBreathe",
     category: "IoT · Sustainability · SIH 2025",
     description:
-      "A smart air-purification and monitoring project, built with a team and recognized as an SIH 2025 runner-up.",
+      "Solar-powered IoT air purifier (ESP32, live AQI dashboard) built with a team of 6. Reached the SIH 2025 national grand finale among 50,000+ teams and cut AQI by 93% in 58 minutes.",
+    tags: ["ESP32", "IoT", "Solar", "Live AQI Dashboard"],
     repository: "https://github.com/Subinkumar077/ecobreathe",
     details: links.ecoBreathePost,
+    video: "wh5OwXCDl9o",
     accent: "project-sand",
   },
   {
@@ -39,7 +47,8 @@ const projects = [
     name: "Smart Email Assistant",
     category: "AI · Productivity",
     description:
-      "An assistant concept for making everyday email workflows a little smarter. See the project in action.",
+      "An AI-powered assistant for streamlining everyday email workflows with smart reply generation and tone control.",
+    tags: ["Java", "Spring Boot", "AI", "REST API"],
     repository: "https://github.com/Subinkumar077/smart-email-assistant",
     video: "ygu-inPuAX0",
     accent: "project-blue",
@@ -49,7 +58,8 @@ const projects = [
     name: "Movie Booking Application",
     category: "Full stack · Entertainment",
     description:
-      "A movie discovery and booking experience, presented in a short product walkthrough.",
+      "A full-stack movie discovery and seat-booking application with showtime selection and booking management.",
+    tags: ["Full Stack", "REST API", "Database"],
     repository: "https://github.com/Subinkumar077/movie-booking-application",
     video: "B8ySNtpaGPQ",
     accent: "project-pink",
@@ -59,38 +69,58 @@ const projects = [
     name: "Zerodha Clone",
     category: "Web · Interface study",
     description:
-      "A trading-platform interface study. Browse my GitHub profile for the project source and more work.",
+      "A trading-platform interface study recreating core dashboard, watchlist, and order views.",
+    tags: ["React", "JavaScript", "CSS"],
     repository: links.github,
+    video: "rbR2rZqGqhI",
     accent: "project-yellow",
   },
 ]
 
-const credentials = [
+const credentials: CredentialItem[] = [
   {
+    kind: "Internship",
     issuer: "ServiceNow · TheSmartBridge · AICTE",
     name: "Virtual Internship Program",
-    detail: "Admin fundamentals, flows, ATF, reports & CSA preparation",
-    reference: "Certificate ID · SNU2029052",
+    detail: "ServiceNow admin fundamentals, flows, Automated Test Framework (ATF), reports & CSA exam preparation.",
+    reference: "Certificate ID · SNU2029052 · Jul 2026",
+    image: "/images/Virtual Internship Program ServiceNow.jpg",
     link: links.serviceNow,
-    mark: "SN",
-    tone: "credential-mint",
   },
   {
-    issuer: "IBM · Edunet Foundation",
+    kind: "Internship",
+    issuer: "Cisco Networking Academy · AICTE",
+    name: "Cisco AICTE Virtual Internship 2026",
+    detail: "Completed the Virtual Internship Program in Artificial Intelligence from June to August 2026.",
+    reference: "Student ID · STU681f16995f36b1746867865",
+    image: "/images/Cisco AICTE Virtual Internship Program 2026.jpg",
+  },
+  {
+    kind: "Internship",
+    issuer: "IBM SkillsBuild · Edunet Foundation · AICTE",
     name: "AI & Cloud Virtual Internship",
-    detail: "Hands-on learning in AI tools, cloud platforms & applied projects",
-    reference: "Internship experience",
+    detail: "4-week internship leveraging SkillsBuild & IBM Cloud Platform in Emerging Technologies (AI & Cloud).",
+    reference: "Internship ID · INTERNSHIP_1748937226683eaa0a58abc · Jun–Jul 2024",
+    image: "/images/AI & Cloud Virtual Internship IBM.jpg",
     link: links.ibm,
-    mark: "IBM",
-    tone: "credential-blue",
+  },
+  {
+    kind: "Certification · 98%",
+    issuer: "Wipro TalentNext · Digital Skills Readiness",
+    name: "Java Full Stack",
+    detail: "Completed the TalentNext course on Java Full Stack during July to October 2026 with a 98% score.",
+    reference: "Cert ID · TNext-SE-2026-J_261331066",
+    image: "/images/Java Full Stack Wipro.png",
   },
 ]
 
-const milestones = [
+const milestones: MilestoneItem[] = [
   {
-    kind: "Hackathon · Runner-up",
+    kind: "Hackathon · Grand Finalist & Runner-up",
     title: "Smart India Hackathon 2025",
-    detail: "EcoBreathe placed runner-up. I worked on hardware development and IoT integration.",
+    detail:
+      "Reached the national grand finale among 50,000+ teams; with a team of 6, built EcoBreathe (ESP32, live AQI dashboard) that cut AQI by 93% in 58 minutes.",
+    image: "/images/Smart India Hackathon 2025.jpg",
     link: links.sih,
     label: "Read the story",
   },
@@ -100,6 +130,25 @@ const milestones = [
     detail: "Our team advanced from the shortlisted first round to present our AI Builder Challenge solution.",
     link: links.cognizant,
     label: "View participation",
+  },
+]
+
+const skillGroups = [
+  {
+    label: "Languages & Core CS",
+    items: ["Java", "JavaScript (React)", "SQL", "DSA", "OOP", "Operating Systems", "Computer Networks"],
+  },
+  {
+    label: "Backend & Databases",
+    items: ["Spring Boot", "Spring Cloud", "Apache Kafka", "Resilience4j", "PostgreSQL", "MongoDB"],
+  },
+  {
+    label: "Security",
+    items: ["Spring Security", "OAuth 2.0 / OIDC", "JWT", "Keycloak", "Okta"],
+  },
+  {
+    label: "Tools & DevOps",
+    items: ["Docker", "Kubernetes", "Prometheus", "Grafana", "Git / GitHub", "Postman", "JMeter"],
   },
 ]
 
@@ -127,6 +176,7 @@ export default function Home() {
             <a href="#work">Work</a>
             <a href="#journey">Journey</a>
             <a href="#about">About</a>
+            <ExternalLink href={links.resume}>Resume <Arrow /></ExternalLink>
           </nav>
           <a className="header-contact" href={links.email}>
             Let&apos;s talk <Arrow />
@@ -136,42 +186,67 @@ export default function Home() {
 
       <section className="hero page-width" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="kicker"><span className="status-dot" /> Available for opportunities</p>
+          <p className="kicker">
+            <span className="status-dot" /> Open to SWE &amp; Java Backend roles
+          </p>
           <h1 id="hero-title">
-            Thoughtful software.
+            Subin Kumar
             <br />
-            <span>Built to make a difference.</span>
+            <span>Java Backend &amp; Full-Stack Developer.</span>
           </h1>
           <p className="hero-intro">
-            I&apos;m Subin Kumar, a developer who enjoys turning complex ideas into useful,
-            well-crafted products — from web applications to connected systems.
+            Computer Science undergraduate building secure, fault-tolerant microservices with{" "}
+            <strong>Java 21</strong>, <strong>Spring Boot</strong>, and <strong>Spring Cloud</strong>{" "}
+            — alongside modern <strong>React</strong> web apps and IoT systems.
           </p>
           <div className="hero-actions">
-            <a className="button button-dark" href="#work">Explore my work <span>↓</span></a>
-            <ExternalLink href={links.linkedin}>Connect on LinkedIn <Arrow /></ExternalLink>
+            <a className="button button-dark" href="#work">
+              Explore my work <span aria-hidden="true">↓</span>
+            </a>
+            <a className="button button-outline" href={links.resume} target="_blank" rel="noreferrer">
+              View Resume <Arrow />
+            </a>
+            <div className="hero-social-links">
+              <ExternalLink href={links.github}>GitHub <Arrow /></ExternalLink>
+              <ExternalLink href={links.linkedin}>LinkedIn <Arrow /></ExternalLink>
+            </div>
           </div>
-          <div className="hero-meta">
-            <span>Full-stack developer</span>
-            <span>Based in India · Open to remote</span>
+
+          <div className="hero-stats" aria-label="Highlights">
+            <div className="hero-stat">
+              <strong>SIH 2025</strong>
+              <span>Grand Finalist &amp; Runner-up</span>
+            </div>
+            <div className="hero-stat">
+              <strong>4+</strong>
+              <span>Internships &amp; Certifications</span>
+            </div>
+            <div className="hero-stat">
+              <strong>7.90 CGPA</strong>
+              <span>B.Tech CSE · 2027 Batch</span>
+            </div>
           </div>
         </div>
-        <div className="portrait-wrap">
-          <div className="portrait-orbit orbit-one" />
-          <div className="portrait-orbit orbit-two" />
-          <div className="portrait-frame">
+
+        <div className="hero-card">
+          <div className="hero-card-media">
             <Image
               className="portrait"
               src="/images/image.png"
-              width={420}
-              height={500}
+              width={480}
+              height={540}
               alt="Portrait of Subin Kumar"
               priority
             />
           </div>
-          <div className="portrait-note"><span>✳</span> curious by default</div>
-          <div className="portrait-index">01 — 05<br />SELECTED WORK</div>
+          <div className="hero-card-footer">
+            <div>
+              <p className="hero-card-name">Subin Kumar</p>
+              <p className="hero-card-location">Bhopal, India · Open to remote</p>
+            </div>
+            <span className="hero-card-badge">Java 21 · Spring</span>
+          </div>
         </div>
-        <a className="scroll-cue" href="#work"><span /> Scroll to explore</a>
       </section>
 
       <section className="work-section section-pad" id="work" aria-labelledby="work-title">
@@ -211,6 +286,11 @@ export default function Home() {
                   <div className="project-number">{project.number}<span>{project.category}</span></div>
                   <h3>{project.name}</h3>
                   <p>{project.description}</p>
+                  <div className="project-tags">
+                    {project.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
                   <div className="project-links">
                     <ExternalLink href={project.repository}>
                       {project.repository === links.github ? "Browse GitHub" : "Source code"} <Arrow />
@@ -229,72 +309,54 @@ export default function Home() {
         <div className="page-width">
           <div className="section-topline">
             <p className="eyebrow">02 / Journey so far</p>
-            <p className="section-caption">Internship and hackathon highlights · certificate scans can be added here.</p>
+            <p className="section-caption">Internships, certifications, and hackathon highlights.</p>
           </div>
           <div className="section-title-row">
             <h2 id="journey-title">Experiences<br />that move me.</h2>
-            <p className="journey-note">A handful of milestones from internships and team challenges.</p>
+            <p className="journey-note">Verified internships, certifications, and milestones from team challenges.</p>
           </div>
 
-          <div className="credential-grid">
-            {credentials.map((credential) => (
-              <article className={`credential-card ${credential.tone}`} key={credential.name}>
-                <div className="credential-preview">
-                  <div className="credential-preview-top"><span>PORTFOLIO PREVIEW</span><span>{credential.mark}</span></div>
-                  <div className="credential-seal">✳</div>
-                  <p className="credential-preview-title">{credential.name}</p>
-                  <p className="credential-preview-issuer">{credential.issuer}</p>
-                  <span className="credential-preview-bottom">SUBIN KUMAR <span>✦</span></span>
-                </div>
-                <div className="credential-info">
-                  <p className="eyebrow">Internship</p>
-                  <h3>{credential.name}</h3>
-                  <p>{credential.detail}</p>
-                  <div className="credential-foot">
-                    <span>{credential.reference}</span>
-                    <ExternalLink href={credential.link}>View details <Arrow /></ExternalLink>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="milestone-list">
-            {milestones.map((milestone, index) => (
-              <article className="milestone" key={milestone.title}>
-                <span className="milestone-index">0{index + 1}</span>
-                <div className="milestone-copy">
-                  <p className="eyebrow">{milestone.kind}</p>
-                  <h3>{milestone.title}</h3>
-                  <p>{milestone.detail}</p>
-                </div>
-                <ExternalLink href={milestone.link}>{milestone.label} <Arrow /></ExternalLink>
-              </article>
-            ))}
-          </div>
+          <JourneySection credentials={credentials} milestones={milestones} />
         </div>
       </section>
 
       <section className="about-section section-pad" id="about" aria-labelledby="about-title">
         <div className="page-width about-inner">
           <div>
-            <p className="eyebrow">03 / A little about me</p>
+            <p className="eyebrow">03 / Background &amp; skills</p>
             <h2 id="about-title">Code is the craft.<br /><span>People are the point.</span></h2>
+            <div className="education-card">
+              <p className="eyebrow">Education</p>
+              <h3>Lakshmi Narain College of Technology, Bhopal</h3>
+              <p>B.Tech. in Computer Science &amp; Engineering · Oct 2023 – Jul 2027</p>
+              <span className="education-gpa">CGPA · 7.90 / 10</span>
+            </div>
           </div>
           <div className="about-copy">
             <p>
-              I like working across the stack, learning new tools, and building things that
-              solve real problems. Hackathons have taught me to adapt quickly and work
-              closely with a team — especially when an idea needs both software and hardware.
+              I focus on building reliable, fault-tolerant Java backends with Spring Boot and
+              Spring Cloud, while staying comfortable across the stack with React and TypeScript.
+              Hackathons have taught me to ship under pressure — especially when an idea bridges
+              software and hardware.
             </p>
-            <div className="skills">
-              <span>Java</span><span>Spring</span><span>React</span><span>TypeScript</span>
-              <span>Node.js</span><span>AI &amp; cloud</span><span>IoT</span>
+            <div className="skill-groups">
+              {skillGroups.map((group) => (
+                <div className="skill-group" key={group.label}>
+                  <p className="skill-group-label">{group.label}</p>
+                  <div className="skills">
+                    {group.items.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
             <div className="about-links">
+              <ExternalLink href={links.resume}>Resume (PDF) <Arrow /></ExternalLink>
               <ExternalLink href={links.github}>GitHub <Arrow /></ExternalLink>
               <ExternalLink href={links.linkedin}>LinkedIn <Arrow /></ExternalLink>
               <a href={links.email}>Email me <Arrow /></a>
+              <CopyEmailButton email={EMAIL} />
             </div>
           </div>
         </div>

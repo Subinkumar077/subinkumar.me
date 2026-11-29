@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import CopyEmailButton from "./components/CopyEmailButton"
@@ -227,37 +228,44 @@ export default function Home() {
           </div>
         </div>
 
-        <aside className="hero-spec-card" aria-label="Technical profile summary">
-          <div className="hero-spec-header">
-            <div className="hero-spec-dots" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
+        <div className="hero-visual">
+          <div className="hero-visual-glow" aria-hidden="true" />
+          <Image
+            className="hero-robot"
+            src="/images/subin-robot.png"
+            width={675}
+            height={1000}
+            alt="A friendly robot wearing a teal hoodie"
+            priority
+          />
+          <span className="hero-visual-label"></span>
+        </div>
+
+        <aside className="hero-tech-panel" aria-label="Technical profile summary">
+          <div className="hero-tech-heading">
             <span className="hero-spec-title">subin.profile</span>
-            <span className="hero-spec-badge">Java 21 · Spring</span>
+            <span className="hero-tech-location">
+              <span className="hero-spec-live" aria-hidden="true" />
+              Bhopal, India · Open to remote &amp; relocation
+            </span>
           </div>
-          <div className="hero-spec-body">
-            <div className="hero-spec-row">
+          <div className="hero-tech-grid">
+            <div className="hero-tech-item">
               <span className="hero-spec-key">Core Stack</span>
               <span className="hero-spec-val">Java 21 · Spring Boot · Spring Cloud</span>
             </div>
-            <div className="hero-spec-row">
+            <div className="hero-tech-item">
               <span className="hero-spec-key">Security</span>
               <span className="hero-spec-val">OAuth 2.0 / OIDC · JWT · Okta · Keycloak</span>
             </div>
-            <div className="hero-spec-row">
+            <div className="hero-tech-item">
               <span className="hero-spec-key">Data &amp; Events</span>
               <span className="hero-spec-val">PostgreSQL · MongoDB · Apache Kafka</span>
             </div>
-            <div className="hero-spec-row">
+            <div className="hero-tech-item">
               <span className="hero-spec-key">Infra &amp; Ops</span>
               <span className="hero-spec-val">Docker · Kubernetes · Prometheus · Grafana</span>
             </div>
-          </div>
-          <div className="hero-spec-footer">
-            <span className="hero-spec-live" aria-hidden="true" />
-            <span>Bhopal, India · Open to remote &amp; relocation</span>
           </div>
         </aside>
       </section>

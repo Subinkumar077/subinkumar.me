@@ -195,9 +195,7 @@ export default function Home() {
             <span>Java Backend &amp; Full-Stack Developer.</span>
           </h1>
           <p className="hero-intro">
-            Computer Science undergraduate building secure, fault-tolerant microservices with{" "}
-            <strong>Java 21</strong>, <strong>Spring Boot</strong>, and <strong>Spring Cloud</strong>{" "}
-            — alongside modern <strong>React</strong> web apps and IoT systems.
+            I build dependable backend systems and thoughtful products, from Java microservices to connected ideas that solve real problems.
           </p>
           <div className="hero-actions">
             <a className="button button-dark" href="#work">
@@ -238,7 +236,7 @@ export default function Home() {
             alt="A friendly robot wearing a teal hoodie"
             priority
           />
-          <span className="hero-visual-label"></span>
+          <span className="hero-visual-label">Building with care · Bhopal, India</span>
         </div>
 
         <aside className="hero-tech-panel" aria-label="Technical profile summary">
@@ -285,16 +283,11 @@ export default function Home() {
             {projects.map((project) => (
               <article className={`project-card ${project.accent}`} key={project.number}>
                 {project.video ? (
-                  <div className="video-preview">
-                    <iframe
-                      src={`https://www.youtube-nocookie.com/embed/${project.video}`}
-                      title={`${project.name} video preview`}
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      allowFullScreen
-                    />
-                  </div>
+                  <a className="video-preview" href={`https://www.youtube.com/watch?v=${project.video}`} target="_blank" rel="noreferrer" aria-label={`Watch ${project.name} demo on YouTube`}>
+                    <Image src={`https://img.youtube.com/vi/${project.video}/hqdefault.jpg`} alt={`${project.name} video preview`} width={480} height={270} unoptimized />
+                    <span className="preview-play" aria-hidden="true">↗</span>
+                    <span className="preview-caption">Watch project film</span>
+                  </a>
                 ) : (
                   <div className="project-art" aria-hidden="true">
                     <span className="art-sun" />
@@ -345,7 +338,7 @@ export default function Home() {
         <div className="page-width about-inner">
           <div>
             <p className="eyebrow">03 / Background &amp; skills</p>
-            <h2 id="about-title">Code is the craft.<br /><span>People are the point.</span></h2>
+            <h2 id="about-title">Thoughtful systems.<br /><span>Useful by design.</span></h2>
             <div className="education-card">
               <p className="eyebrow">Education</p>
               <h3>Lakshmi Narain College of Technology, Bhopal</h3>
